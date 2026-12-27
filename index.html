@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ahesan Ahammed-এর পড়ার খাতা</title>
+<meta name="description" content="Ahesan Ahammed-এর পড়ার খাতা: টপিক, পড়ার টাইমার আর ভুলের তালিকা রাখার স্টাডি প্ল্যানার।">
+<meta name="claude:search" content="বাংলায় পড়াশোনার পরিকল্পনা করার ওয়েবসাইট। এখানে টপিক যোগ করে লাল, হলুদ, সবুজ চিহ্ন দেওয়া যায়, পড়ার টাইমার চালানো যায় এবং ভুলের তালিকা রাখা যায়। A study planner with a Pomodoro timer and mistake log.">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3fa;--paper:#fff;--ink:#17233f;--soft:#5a6785;--line:#c9d6ec;--blue:#2447b3;--on:#fff;--red:#c0392b;--yellow:#946200;--green:#1d7a4c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1628;--paper:#18213a;--ink:#e8edf8;--soft:#9eabca;--line:#2e3c61;--blue:#8fadff;--on:#0f1628;--red:#ff8a7d;--yellow:#f0c04d;--green:#63d39c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1628;--paper:#18213a;--ink:#e8edf8;--soft:#9eabca;--line:#2e3c61;--blue:#8fadff;--on:#0f1628;--red:#ff8a7d;--yellow:#f0c04d;--green:#63d39c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hind Siliguri",sans-serif}
+main{max-width:640px;margin:auto;padding:24px 16px}
+h1{font-size:2.2rem;margin:0;color:var(--blue)}
+h2{font-size:1.25rem;margin:0 0 8px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:16px}
+p{margin:4px 0;color:var(--soft)}
+input,button{font:inherit;border-radius:6px;border:1px solid var(--line);padding:6px 12px;background:var(--paper);color:var(--ink)}
+button{cursor:pointer}
+.main{background:var(--blue);color:var(--on);border-color:var(--blue)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1;min-width:0}
+ul{list-style:none;padding:0;margin:8px 0 0}
+li{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+li span{flex:1;overflow-wrap:anywhere}
+#time{font-size:3.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+html:root:root{color-scheme:dark;--bg:#000;--paper:#101010;--ink:#f2f2f2;--soft:#a8a8a8;--line:#303030;--blue:#8fadff;--on:#000;--red:#ff8a7d;--yellow:#f0c04d;--green:#63d39c}
+</style>
+</head>
+<body>
+<main>
+<h1>Ahesan Ahammed-এর পড়ার খাতা</h1>
+<p>টপিক লিখুন, মনোযোগ দিয়ে পড়ুন, ভুলগুলো আবার ঝালিয়ে নিন।</p>
+
+<section>
+<h2>পড়ার টাইমার</h2>
+<div id="mode">পড়ার সময়</div>
+<div id="time"></div>
+<div class="row"><button class="main" id="go">শুরু করুন</button><button id="reset">আবার শুরু থেকে</button></div>
+</section>
+
+<section>
+<h2>টপিক তালিকা</h2>
+<p>অবস্থা বদলাতে বোতামে চাপ দিন।</p>
+<form class="row" data-k="topics"><input required aria-label="নতুন টপিক" placeholder="যেমন: ত্রিকোণমিতি"><button class="main">যোগ করুন</button></form>
+<ul id="topics"></ul>
+</section>
+
+<section>
+<h2>সাপ্তাহিক রুটিন: কলেজ, প্রাইভেট, অনলাইন</h2>
+<p>সময়গুলো নমুনা। আপনার ক্লাস অনুযায়ী মুছে নতুন করে যোগ করুন, চাইলে ক্লাসের লিংকও দিন।</p>
+<form class="row" id="cf">
+<select id="cd" aria-label="বার" style="font:inherit"></select>
+<select id="ck" aria-label="ধরন" style="font:inherit"><option>অনলাইন ক্লাস</option><option>কলেজ</option><option>প্রাইভেট</option></select>
+<label>শুরু <input type="time" id="ct" required></label>
+<label>শেষ <input type="time" id="ce"></label>
+<input id="cs" required placeholder="বিষয়" aria-label="বিষয়">
+<input type="url" id="cl" placeholder="ক্লাসের লিংক (ঐচ্ছিক)" aria-label="ক্লাসের লিংক">
+<button class="main">ক্লাস যোগ করুন</button>
+</form>
+<ul id="classes"></ul>
+</section>
+
+<section>
+<h2>সারাদিনের হিসাব</h2>
+<p>কখন কী করলেন লিখুন, সময় নিজে থেকে যোগ হবে।</p>
+<label>তারিখ <input type="date" id="ld"></label>
+<form class="row" id="lf">
+<select id="lk" aria-label="ধরন" style="font:inherit"><option>নিজে পড়া</option><option>কলেজ</option><option>প্রাইভেট</option><option>অনলাইন ক্লাস</option><option>অন্যান্য</option></select>
+<input id="la" required placeholder="কী করেছেন" aria-label="কী করেছেন">
+<label>শুরু <input type="time" id="ls" required></label>
+<label>শেষ <input type="time" id="le" required></label>
+<button class="main">হিসাবে যোগ করুন</button>
+</form>
+<ul id="log"></ul>
+<p id="sum"></p>
+</section>
+
+<section>
+<h2>বিষয়ভিত্তিক হ্যান্ড নোট</h2>
+<p>বোর্ড ও ভর্তি পরীক্ষার জন্য দরকারি মূল সূত্র ও তথ্য। নিচের ঘরে নিজের নোট লিখতে পারবেন।</p>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ১ম পত্র, ভেক্টর</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. রাশি</b>
+স্কেলার: শুধু মান আছে। যেমন ভর, সময়, কাজ।
+ভেক্টর: মান ও দিক দুটোই আছে এবং ভেক্টর যোগের নিয়ম মানে। যেমন বেগ, বল, ত্বরণ।
+
+<b>২. প্রকারভেদ</b>
+একক ভেক্টর: মান ১, a = A/|A|।
+নাল ভেক্টর: মান ০।
+সমান ভেক্টর: মান ও দিক এক। বিপরীত ভেক্টর: মান এক, দিক উল্টা।
+অবস্থান ভেক্টর: মূলবিন্দু থেকে বিন্দুর অবস্থান, r = xi + yj + zk।
+
+<b>৩. যোগ</b>
+ত্রিভুজ সূত্র: দুটি ভেক্টর ত্রিভুজের পরপর দুই বাহু হলে লব্ধি তৃতীয় বাহু (বিপরীত ক্রমে)।
+সামান্তরিক সূত্র: R = √(P² + Q² + 2PQ cosα)
+tanθ = Q sinα / (P + Q cosα), θ হলো P এর সাথে কোণ।
+সর্বোচ্চ R = P + Q (α = 0°), সর্বনিম্ন R = |P − Q| (α = 180°)।
+
+<b>৪. উপাংশ</b>
+Rx = R cosθ, Ry = R sinθ
+|A| = √(Ax² + Ay² + Az²)
+
+<b>৫. নদী ও নৌকা (নৌকা v, স্রোত u, প্রস্থ d)</b>
+সর্বনিম্ন সময়: স্রোতের সাথে 90° কোণে চালাতে হবে, t = d/v।
+সোজাসুজি ওপারে (v > u): cosα = −u/v, t = d/√(v² − u²)।
+
+<b>৬. ডট গুণন</b>
+A·B = AB cosθ = AxBx + AyBy + AzBz
+লম্ব হলে A·B = 0। কাজ W = F·s।
+B এর ওপর A এর অভিক্ষেপ = A·B / |B|
+
+<b>৭. ক্রস গুণন</b>
+A×B = AB sinθ n, দিক ডান হাতের নিয়মে। A×B = −B×A
+i×j = k, j×k = i, k×i = j
+সমান্তরাল হলে A×B = 0। টর্ক τ = r×F।
+সামান্তরিকের ক্ষেত্রফল = |A×B|, ত্রিভুজের = ½|A×B|
+
+<b>৮. ভেক্টর ক্যালকুলাস</b>
+∇ = i ∂/∂x + j ∂/∂y + k ∂/∂z
+গ্রেডিয়েন্ট ∇φ: স্কেলার থেকে ভেক্টর।
+ডাইভারজেন্স ∇·A: স্কেলার; ০ হলে সলিনয়ডাল।
+কার্ল ∇×A: ভেক্টর; ০ হলে অঘূর্ণনশীল।
+
+<b>৯. উদাহরণ</b>
+A = 2i+3j+6k, B = i+2j+2k
+|A| = 7, |B| = 3, A·B = 20, cosθ = 20/21
+A×B = −6i + 2j + k
+নদী: d = 100 m, v = 5 m/s, u = 3 m/s
+সর্বনিম্ন সময় 20 s, সোজাসুজি পার হতে 25 s।
+
+<b>১০. নিজে করুন</b>
+ক) 3 ও 4 এককের দুটি লম্ব ভেক্টরের লব্ধি কত?
+খ) m এর কোন মানে 2i+mj+k ও 4i−2j−2k লম্ব?
+উত্তর: ক) 5, খ) 3
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ১ম পত্র, গতিবিদ্যা</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. মূল রাশি</b>
+সরণ: আদি থেকে শেষ অবস্থানের সোজা দূরত্ব, দিকসহ।
+বেগ v = dx/dt, ত্বরণ a = dv/dt
+গড় বেগ = মোট সরণ / মোট সময়। গড় দ্রুতি = মোট দূরত্ব / মোট সময়।
+
+<b>২. সমত্বরণের সূত্র</b>
+v = u + at
+s = ut + ½at²
+v² = u² + 2as
+t তম সেকেন্ডে সরণ: u + ½a(2t − 1)
+
+<b>৩. লেখচিত্র</b>
+সরণ-সময় লেখের ঢাল = বেগ।
+বেগ-সময় লেখের ঢাল = ত্বরণ, নিচের ক্ষেত্রফল = সরণ।
+
+<b>৪. পড়ন্ত বস্তু (g = 9.8 m/s²)</b>
+v = gt, h = ½gt²
+খাড়া ওপরে ছুড়লে: সর্বোচ্চ উচ্চতা u²/2g, ওঠার সময় u/g
+
+<b>৫. প্রাস (বাতাসের বাধা নেই)</b>
+অনুভূমিক বেগ u cosθ (স্থির), উল্লম্ব বেগ u sinθ − gt
+y = x tanθ − gx²/(2u²cos²θ), পথ পরাবৃত্ত
+উড়্ডয়নকাল T = 2u sinθ/g
+সর্বোচ্চ উচ্চতা H = u²sin²θ/2g
+পাল্লা R = u²sin2θ/g, সর্বোচ্চ 45° তে
+θ ও 90°−θ কোণে পাল্লা সমান।
+
+<b>৬. বৃত্তাকার গতি</b>
+ω = 2π/T, v = ωr
+কেন্দ্রমুখী ত্বরণ a = v²/r = ω²r
+
+<b>৭. আপেক্ষিক বেগ</b>
+B এর সাপেক্ষে A এর বেগ = vA − vB
+
+<b>৮. উদাহরণ</b>
+u = 20 m/s, θ = 30°, g = 9.8 m/s²
+T = 2.04 s, H = 5.10 m, R = 35.35 m
+
+<b>৯. নিজে করুন</b>
+স্থির অবস্থা থেকে 2 m/s² ত্বরণে 5 s চললে সরণ ও শেষ বেগ কত?
+উত্তর: 25 m, 10 m/s
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ১ম পত্র, নিউটনিয়ান বলবিদ্যা</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. নিউটনের গতিসূত্র</b>
+প্রথম: বাহ্যিক লব্ধি বল না থাকলে স্থির বস্তু স্থির এবং গতিশীল বস্তু সমবেগে থাকে।
+দ্বিতীয়: ভরবেগের পরিবর্তনের হার প্রযুক্ত বলের সমানুপাতিক। F = dp/dt = ma
+তৃতীয়: প্রত্যেক ক্রিয়ার সমান ও বিপরীত প্রতিক্রিয়া আছে, দুটো ভিন্ন বস্তুর ওপর।
+
+<b>২. ভরবেগ ও বলের ঘাত</b>
+p = mv
+J = Ft = mv − mu
+বাহ্যিক বল না থাকলে: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂
+বন্দুকের পশ্চাদ্বেগ: V = −mv/M
+
+<b>৩. লিফট</b>
+ওপরের দিকে ত্বরণ: R = m(g + a)
+নিচের দিকে ত্বরণ: R = m(g − a)
+
+<b>৪. ঘর্ষণ</b>
+f = μR, স্থিতি ঘর্ষণের কোণে tanλ = μ
+ঢালু তলে নিচে নামার ত্বরণ: a = g(sinθ − μ cosθ)
+
+<b>৫. ঘূর্ণন গতি</b>
+জড়তার ভ্রামক I = Σmr² = MK²
+টর্ক τ = Iα = r×F
+কৌণিক ভরবেগ L = Iω, টর্ক শূন্য হলে L সংরক্ষিত
+ঘূর্ণন গতিশক্তি = ½Iω²
+
+<b>৬. বাঁকে ঢাল দেওয়া</b>
+tanθ = v²/rg
+কেন্দ্রমুখী বল F = mv²/r
+
+<b>৭. সংঘর্ষ</b>
+স্থিতিস্থাপক: ভরবেগ ও গতিশক্তি দুটোই সংরক্ষিত।
+অস্থিতিস্থাপক: ভরবেগ সংরক্ষিত, গতিশক্তি নয়।
+
+<b>৮. নিজে করুন</b>
+5 kg বস্তুতে 20 N লব্ধি বল প্রযুক্ত হলে ত্বরণ কত?
+উত্তর: 4 m/s²
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ১ম পত্র, কাজ, শক্তি ও ক্ষমতা</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. কাজ</b>
+W = F·s = Fs cosθ, একক জুল (J), স্কেলার রাশি।
+ধনাত্মক কাজ: θ < 90°। শূন্য কাজ: θ = 90°। ঋণাত্মক কাজ: θ > 90°।
+পরিবর্তনশীল বল: W = ∫F·dr
+বল-সরণ লেখের নিচের ক্ষেত্রফল = কাজ।
+
+<b>২. স্প্রিং</b>
+প্রত্যানয়ন বল F = −kx
+স্প্রিং প্রসারণে কাজ বা সঞ্চিত শক্তি = ½kx²
+
+<b>৩. শক্তি</b>
+গতিশক্তি K = ½mv² = p²/2m
+বিভবশক্তি U = mgh
+কাজ-শক্তি উপপাদ্য: লব্ধি বলের কাজ = গতিশক্তির পরিবর্তন।
+
+<b>৪. সংরক্ষণশীল বল</b>
+কাজ পথের ওপর নির্ভর করে না, বদ্ধ পথে মোট কাজ শূন্য। যেমন অভিকর্ষ, স্প্রিং বল।
+অসংরক্ষণশীল: ঘর্ষণ।
+সংরক্ষণশীল বলে K + U = ধ্রুব।
+
+<b>৫. ক্ষমতা</b>
+P = W/t = F·v, একক ওয়াট। 1 HP = 746 W
+কর্মদক্ষতা = (কার্যকর ক্ষমতা / মোট ক্ষমতা) × 100%
+
+<b>৬. কুয়া থেকে পানি তোলা</b>
+W = mgh, h হলো পানির ভরকেন্দ্র যতটা ওপরে ওঠে।
+সুষম পূর্ণ কুয়া খালি করে মুখ পর্যন্ত তুলতে: h = গভীরতা/2
+
+<b>৭. নিজে করুন</b>
+2 kg বস্তুর বেগ 10 m/s হলে গতিশক্তি কত?
+উত্তর: 100 J
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ১ম পত্র, মহাকর্ষ ও অভিকর্ষ</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. মহাকর্ষ সূত্র</b>
+F = Gm₁m₂/r²
+G = 6.673 × 10⁻¹¹ N m² kg⁻²
+
+<b>২. অভিকর্ষজ ত্বরণ</b>
+g = GM/R²
+h উচ্চতায়: g' = g R²/(R+h)²
+d গভীরতায়: g' = g(1 − d/R)
+পৃথিবীর কেন্দ্রে g = 0। মেরুতে g সবচেয়ে বেশি, বিষুব অঞ্চলে কম।
+
+<b>৩. মহাকর্ষীয় প্রাবল্য ও বিভব</b>
+E = GM/r²
+V = −GM/r
+বিভবশক্তি U = −GMm/r
+
+<b>৪. মুক্তিবেগ</b>
+v = √(2GM/R) = √(2gR), পৃথিবীতে প্রায় 11.2 km/s
+উৎক্ষিপ্ত বস্তুর ভরের ওপর নির্ভর করে না।
+
+<b>৫. কৃত্রিম উপগ্রহ</b>
+কক্ষীয় বেগ v = √(GM/(R+h))
+পর্যায়কাল T = 2π√((R+h)³/GM)
+ভূস্থির উপগ্রহ: T = 24 ঘণ্টা, বিষুবীয় তলে পশ্চিম থেকে পূর্বে ঘোরে, উচ্চতা প্রায় 36000 km।
+
+<b>৬. কেপলারের সূত্র</b>
+১ম: গ্রহের কক্ষপথ উপবৃত্ত, সূর্য এক ফোকাসে।
+২য়: সমান সময়ে সমান ক্ষেত্রফল অতিক্রম করে।
+৩য়: T² ∝ a³
+
+<b>৭. নিজে করুন</b>
+পৃথিবীপৃষ্ঠ থেকে h = R উচ্চতায় g এর মান কত?
+উত্তর: g/4
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ১ম পত্র, পদার্থের গাঠনিক ধর্ম</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. স্থিতিস্থাপকতা</b>
+বিকৃতকারী বল সরালে আগের আকারে ফেরার ধর্ম।
+পীড়ন = F/A, একক Pa। বিকৃতি = পরিবর্তন / আদি মাপ, একক নেই।
+হুকের সূত্র: স্থিতিস্থাপক সীমার মধ্যে পীড়ন ∝ বিকৃতি।
+
+<b>২. গুণাঙ্ক</b>
+ইয়ং: Y = FL/(Al)
+আয়তন: B = −PV/ΔV
+কাঠিন্য: η = F/(Aθ)
+পয়সনের অনুপাত σ = পার্শ্ব বিকৃতি / দৈর্ঘ্য বিকৃতি
+একক আয়তনে সঞ্চিত শক্তি = ½ × পীড়ন × বিকৃতি
+
+<b>৩. পৃষ্ঠটান</b>
+T = F/L, একক N/m
+পৃষ্ঠশক্তি: W = TΔA
+তরল ফোঁটার অতিরিক্ত চাপ 2T/r, সাবানের বুদবুদে 4T/r
+কৈশিক আরোহণ: h = 2T cosθ/(rρg)
+
+<b>৪. সান্দ্রতা</b>
+F = ηA dv/dy, একক Pa s
+স্টোকসের সূত্র: F = 6πηrv
+প্রান্তবেগ: v = 2r²(ρ − σ)g/(9η)
+তাপমাত্রা বাড়লে তরলের সান্দ্রতা কমে, গ্যাসের বাড়ে।
+
+<b>৫. নিজে করুন</b>
+পীড়ন 2×10⁸ Pa ও বিকৃতি 0.001 হলে Y কত?
+উত্তর: 2×10¹¹ Pa
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ১ম পত্র, পর্যাবৃত্ত গতি</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. সংজ্ঞা</b>
+পর্যাবৃত্ত গতি: নির্দিষ্ট সময় পর পর পুনরাবৃত্ত গতি।
+সরল ছন্দিত গতি: ত্বরণ সরণের সমানুপাতিক এবং সাম্যাবস্থার দিকে। a = −ω²x
+
+<b>২. সমীকরণ</b>
+x = A sin(ωt + δ)
+v = ±ω√(A² − x²), সর্বোচ্চ ωA (মাঝে)
+a এর সর্বোচ্চ মান ω²A (প্রান্তে)
+T = 2π/ω, f = 1/T
+
+<b>৩. শক্তি</b>
+গতিশক্তি = ½mω²(A² − x²)
+বিভবশক্তি = ½mω²x²
+মোট = ½mω²A² (ধ্রুব)
+x = A/√2 এ গতিশক্তি = বিভবশক্তি।
+
+<b>৪. স্প্রিং</b>
+T = 2π√(m/k)
+শ্রেণি: 1/k = 1/k₁ + 1/k₂। সমান্তরাল: k = k₁ + k₂
+
+<b>৫. সরল দোলক</b>
+T = 2π√(L/g), কৌণিক বিস্তার ছোট হলে (প্রায় 4° এর কম)।
+সেকেন্ড দোলকের T = 2 s।
+পাহাড়ে g কমে, তাই T বাড়ে, ঘড়ি ধীরে চলে।
+
+<b>৬. নিজে করুন</b>
+g = 9.8 m/s² হলে সেকেন্ড দোলকের দৈর্ঘ্য কত?
+উত্তর: প্রায় 0.993 m
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ১ম পত্র, তরঙ্গ</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. প্রকার</b>
+অনুপ্রস্থ: কণার কম্পন তরঙ্গের দিকের সাথে লম্ব।
+অনুদৈর্ঘ্য: কম্পন তরঙ্গের দিক বরাবর। যেমন বাতাসে শব্দ।
+
+<b>২. সমীকরণ</b>
+v = fλ
+y = A sin 2π/λ (vt − x)
+দশা পার্থক্য = (2π/λ) × পথ পার্থক্য
+তীব্রতা I = 2π²f²A²ρv
+শব্দের তীব্রতা লেভেল β = 10 log(I/I₀) dB
+
+<b>৩. উপরিপাতন ও স্থির তরঙ্গ</b>
+বিপরীতমুখী দুটি একই রকম তরঙ্গে স্থির তরঙ্গ হয়।
+পরপর দুই নিস্পন্দ বিন্দুর দূরত্ব λ/2।
+
+<b>৪. বিট</b>
+প্রতি সেকেন্ডে বিট = |f₁ − f₂|
+
+<b>৫. টানা তার</b>
+v = √(T/μ)
+মূল কম্পাঙ্ক f = (1/2L)√(T/μ)
+
+<b>৬. বায়ুস্তম্ভ</b>
+এক মুখ বন্ধ: f = v/4L, শুধু বিজোড় সমেল।
+দুই মুখ খোলা: f = v/2L, সব সমেল।
+
+<b>৭. নিজে করুন</b>
+f = 256 Hz, v = 332 m/s হলে তরঙ্গদৈর্ঘ্য কত?
+উত্তর: প্রায় 1.30 m
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ১ম পত্র, আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. গ্যাস সূত্র</b>
+বয়েল: T ধ্রুব হলে PV = ধ্রুব।
+চার্লস: P ধ্রুব হলে V/T = ধ্রুব।
+চাপের সূত্র: V ধ্রুব হলে P/T = ধ্রুব।
+PV = nRT, R = 8.314 J mol⁻¹ K⁻¹
+P₁V₁/T₁ = P₂V₂/T₂
+
+<b>২. গতিতত্ত্ব</b>
+PV = (1/3)mNc² (c² হলো গড় বর্গবেগ)
+c(rms) = √(3RT/M)
+গড় বেগ = √(8RT/πM)
+সর্বাধিক সম্ভাব্য বেগ = √(2RT/M)
+একটি অণুর গড় রৈখিক গতিশক্তি = (3/2)kT
+
+<b>৩. স্বাধীনতার মাত্রা</b>
+এক পরমাণুক: 3, দ্বিপরমাণুক: 5 (সাধারণ তাপমাত্রায়)।
+
+<b>৪. গড় মুক্ত পথ</b>
+λ = 1/(√2 πd²n)
+
+<b>৫. আর্দ্রতা</b>
+আপেক্ষিক আর্দ্রতা = (শিশিরাঙ্কে সম্পৃক্ত বাষ্পচাপ / বায়ুর তাপমাত্রায় সম্পৃক্ত বাষ্পচাপ) × 100%
+
+<b>৬. নিজে করুন</b>
+27°C তাপমাত্রায় অক্সিজেনের c(rms) কত?
+উত্তর: প্রায় 483 m/s
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ১ম পত্র, ভৌতজগৎ ও পরিমাপ</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. পদার্থবিজ্ঞান</b>
+পদার্থ, শক্তি ও তাদের পারস্পরিক ক্রিয়ার বিজ্ঞান।
+সূত্র: পরীক্ষিত সার্বজনীন সম্পর্ক। তত্ত্ব: প্রমাণসমর্থিত ব্যাখ্যা। স্বীকার্য: প্রমাণ ছাড়া মেনে নেওয়া কথা।
+
+<b>২. SI মৌলিক একক</b>
+দৈর্ঘ্য m, ভর kg, সময় s, তড়িৎ প্রবাহ A, তাপমাত্রা K, পদার্থের পরিমাণ mol, দীপন তীব্রতা cd
+
+<b>৩. মাত্রা</b>
+বেগ [LT⁻¹], ত্বরণ [LT⁻²], বল [MLT⁻²]
+কাজ [ML²T⁻²], ক্ষমতা [ML²T⁻³], চাপ [ML⁻¹T⁻²]
+
+<b>৪. পরিমাপে ত্রুটি</b>
+যান্ত্রিক, পর্যবেক্ষণজনিত ও এলোমেলো ত্রুটি।
+শতকরা ত্রুটি = (পরম ত্রুটি / প্রকৃত মান) × 100%
+গুণ বা ভাগে আপেক্ষিক ত্রুটি যোগ হয়।
+
+<b>৫. যন্ত্র</b>
+ভার্নিয়ার ধ্রুবক = মূল স্কেলের ক্ষুদ্রতম ঘর / ভার্নিয়ারের ভাগসংখ্যা
+স্ক্রু গেজের লঘিষ্ঠ গণন = পিচ / বৃত্তাকার স্কেলের ভাগসংখ্যা
+
+<b>৬. নিজে করুন</b>
+বর্গের বাহু মাপায় 2% ত্রুটি হলে ক্ষেত্রফলে ত্রুটি কত?
+উত্তর: প্রায় 4%
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ২য় পত্র, তাপগতিবিদ্যা</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. মূল ধারণা</b>
+সিস্টেম: উন্মুক্ত (ভর ও শক্তি বিনিময়), বদ্ধ (শুধু শক্তি), বিচ্ছিন্ন (কোনোটিই নয়)।
+শূন্যতম সূত্র: A ও B আলাদাভাবে C এর সাথে তাপীয় সাম্যে থাকলে নিজেরাও সাম্যে থাকে।
+
+<b>২. প্রথম সূত্র</b>
+dQ = dU + dW, dW = PdV
+
+<b>৩. প্রক্রিয়া</b>
+সমোষ্ণ: ΔT = 0, ΔU = 0 (আদর্শ গ্যাস), W = nRT ln(V₂/V₁)
+রুদ্ধতাপীয়: Q = 0, PV^γ = ধ্রুব, TV^(γ−1) = ধ্রুব
+সমচাপ: W = PΔV
+সমআয়তন: W = 0
+
+<b>৪. আপেক্ষিক তাপ</b>
+Cp − Cv = R, γ = Cp/Cv
+এক পরমাণুক γ = 1.67, দ্বিপরমাণুক 1.4
+
+<b>৫. দ্বিতীয় সূত্র ও ইঞ্জিন</b>
+তাপ নিজে থেকে শীতল বস্তু থেকে উষ্ণ বস্তুতে যায় না।
+দক্ষতা η = 1 − Q₂/Q₁, কার্নো ইঞ্জিনে 1 − T₂/T₁ (কেলভিনে)
+রেফ্রিজারেটরের কার্যকর সহগ K = Q₂/W
+
+<b>৬. এনট্রপি</b>
+dS = dQ/T (প্রত্যাবর্তী প্রক্রিয়ায়)
+প্রত্যাবর্তী রুদ্ধতাপীয় প্রক্রিয়ায় ΔS = 0। বিচ্ছিন্ন সিস্টেমে এনট্রপি কমে না।
+
+<b>৭. নিজে করুন</b>
+127°C ও 27°C এর মধ্যে কার্নো ইঞ্জিনের দক্ষতা কত?
+উত্তর: 25%
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ২য় পত্র, স্থির তড়িৎ</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. আধান</b>
+দুই প্রকার: ধনাত্মক ও ঋণাত্মক। q = ne, e = 1.6 × 10⁻¹⁹ C
+মোট আধান সংরক্ষিত।
+
+<b>২. কুলম্বের সূত্র</b>
+F = q₁q₂/(4πε₀r²), 1/(4πε₀) = 9×10⁹ N m² C⁻²
+
+<b>৩. তড়িৎ ক্ষেত্র ও বিভব</b>
+E = F/q = Q/(4πε₀r²)
+V = Q/(4πε₀r)
+E = −dV/dr, সুষম ক্ষেত্রে E = V/d
+কাজ W = qV
+
+<b>৪. গাউসের সূত্র</b>
+বদ্ধ তলের মোট তড়িৎ ফ্লাক্স = q/ε₀
+পরিবাহীর ভেতরে E = 0, সর্বত্র বিভব সমান।
+
+<b>৫. ধারক</b>
+C = Q/V, একক ফ্যারাড
+সমান্তরাল পাত: C = κC₀ = κε₀A/d
+শ্রেণি: 1/C = 1/C₁ + 1/C₂। সমান্তরাল: C = C₁ + C₂
+সঞ্চিত শক্তি U = ½CV² = Q²/2C
+
+<b>৬. তড়িৎ দ্বিমেরু</b>
+ভ্রামক p = 2qa, টর্ক τ = pE sinθ
+
+<b>৭. নিজে করুন</b>
+2 μF ও 3 μF ধারক শ্রেণিতে থাকলে তুল্য ধারকত্ব কত?
+উত্তর: 1.2 μF
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ২য় পত্র, চল তড়িৎ</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. প্রবাহ</b>
+I = Q/t, একক অ্যাম্পিয়ার। তাড়ন বেগ: I = nAve
+
+<b>২. ওমের সূত্র ও রোধ</b>
+V = IR (তাপমাত্রা স্থির থাকলে)
+R = ρL/A, পরিবাহিতা σ = 1/ρ
+R(t) = R₀(1 + αt)
+শ্রেণি: R = R₁ + R₂। সমান্তরাল: 1/R = 1/R₁ + 1/R₂
+
+<b>৩. কোষ</b>
+I = E/(R + r), প্রান্ত বিভব V = E − Ir
+
+<b>৪. কার্শফের সূত্র</b>
+সংযোগবিন্দুতে প্রবাহের বীজগাণিতিক যোগফল শূন্য।
+বদ্ধ লুপে ΣIR = ΣE
+
+<b>৫. ব্রিজ</b>
+হুইটস্টোন সাম্য: P/Q = R/S
+মিটার ব্রিজে: P/Q = l/(100 − l)
+
+<b>৬. শান্ট</b>
+গ্যালভানোমিটারের প্রবাহ Ig = I × S/(S + G)
+অ্যামিটার: সমান্তরালে ছোট রোধ। ভোল্টমিটার: শ্রেণিতে বড় রোধ।
+
+<b>৭. তাপ ও ক্ষমতা</b>
+H = I²Rt জুল, P = VI = I²R = V²/R
+1 kWh = 3.6 × 10⁶ J
+
+<b>৮. নিজে করুন</b>
+220 V এ 100 W বাতির রোধ কত?
+উত্তর: 484 Ω
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ২য় পত্র, তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. চৌম্বক ক্ষেত্র</b>
+তড়িৎ প্রবাহ চৌম্বক ক্ষেত্র তৈরি করে (ওরস্টেড)। একক টেসলা (T)।
+বায়ো-স্যাভার্ট: dB = μ₀ I dl sinθ/(4πr²)
+লম্বা সোজা তার: B = μ₀I/(2πa)
+বৃত্তাকার কুণ্ডলীর কেন্দ্রে: B = μ₀NI/(2r)
+সলিনয়েড: B = μ₀nI
+অ্যাম্পিয়ারের সূত্র: ∮B·dl = μ₀I
+
+<b>২. চৌম্বক বল</b>
+গতিশীল আধান: F = qvB sinθ
+ক্ষেত্রের লম্বে ঢুকলে পথ বৃত্ত: r = mv/(qB)
+প্রবাহী তার: F = BIL sinθ
+সমান্তরাল তারে একমুখী প্রবাহ আকর্ষণ করে, বিপরীতমুখী বিকর্ষণ।
+লরেঞ্জ বল: F = q(E + v×B)
+
+<b>৩. হল ক্রিয়া</b>
+হল বিভব V = BI/(net), t হলো পাতের পুরুত্ব।
+
+<b>৪. চুম্বক পদার্থ</b>
+ডায়া: হালকা বিকর্ষণ। প্যারা: হালকা আকর্ষণ। ফেরো: তীব্র আকর্ষণ।
+কুরি তাপমাত্রার ওপরে ফেরোচুম্বক প্যারাচুম্বক হয়।
+
+<b>৫. ভূচুম্বকত্ব</b>
+বিচ্যুতি, বিনতি ও অনুভূমিক প্রাবল্য। H = B cosδ
+
+<b>৬. নিজে করুন</b>
+লম্বা তারে 5 A প্রবাহ হলে 10 cm দূরে B কত?
+উত্তর: 10⁻⁵ T
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ২য় পত্র, তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. ফ্লাক্স</b>
+Φ = BA cosθ, একক ওয়েবার (Wb)
+
+<b>২. ফ্যারাডে ও লেঞ্জ</b>
+ফ্লাক্স পরিবর্তন হলে তড়িচ্চালক বল আবিষ্ট হয়: E = −N dΦ/dt
+লেঞ্জ: আবিষ্ট প্রবাহ তার কারণকে বাধা দেয়। এটি শক্তির সংরক্ষণসূত্র মানে।
+গতিশীল দণ্ডে: E = Blv
+
+<b>৩. আবেশাঙ্ক</b>
+স্বকীয়: E = −L dI/dt
+পারস্পরিক: E₂ = −M dI₁/dt
+একক হেনরি (H)। সঞ্চিত শক্তি ½LI²
+
+<b>৪. ট্রান্সফরমার</b>
+Vs/Vp = Ns/Np = Ip/Is (আদর্শ)
+শুধু পরিবর্তী প্রবাহে কাজ করে।
+
+<b>৫. পরিবর্তী প্রবাহ</b>
+I = I₀ sinωt
+I(rms) = I₀/√2, পূর্ণ চক্রে গড় মান শূন্য।
+অর্ধচক্রে গড় = 2I₀/π
+আকৃতি গুণাঙ্ক = 1.11
+
+<b>৬. নিজে করুন</b>
+শীর্ষ ভোল্টেজ 311 V হলে rms মান কত?
+উত্তর: প্রায় 220 V
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ২য় পত্র, জ্যামিতিক আলোকবিজ্ঞান</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. প্রতিসরণ</b>
+স্নেলের সূত্র: μ₁ sin i = μ₂ sin r
+μ = c/v
+সংকট কোণ: sin θc = 1/μ (মাধ্যম থেকে বাতাসে)
+পূর্ণ অভ্যন্তরীণ প্রতিফলন: ঘন থেকে হালকায়, i > θc। যেমন অপটিক্যাল ফাইবার।
+
+<b>২. প্রিজম</b>
+ন্যূনতম বিচ্যুতি δm এ: μ = sin((A+δm)/2) / sin(A/2)
+সরু প্রিজম: δ = (μ − 1)A
+
+<b>৩. লেন্স</b>
+লেন্স নির্মাতা: 1/f = (μ − 1)(1/r₁ − 1/r₂)
+ক্ষমতা P = 1/f (f মিটারে), একক ডায়প্টার।
+সংলগ্ন লেন্স: P = P₁ + P₂
+উত্তল লেন্স অভিসারী, অবতল অপসারী (বাতাসে)।
+
+<b>৪. আলোক যন্ত্র</b>
+সরল অণুবীক্ষণ: m = 1 + D/f, D = 25 cm
+নভোদূরবীক্ষণ (স্বাভাবিক ফোকাস): m = fo/fe, নলের দৈর্ঘ্য fo + fe
+
+<b>৫. নিজে করুন</b>
+f = 20 cm উত্তল লেন্সের ক্ষমতা কত?
+উত্তর: +5 D
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ২য় পত্র, ভৌত আলোকবিজ্ঞান</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. আলোর তত্ত্ব</b>
+কণিকা (নিউটন), তরঙ্গ (হাইগেনস), তাড়িতচৌম্বক (ম্যাক্সওয়েল), কোয়ান্টাম (প্লাঙ্ক)।
+c = 1/√(μ₀ε₀) = 3×10⁸ m/s
+
+<b>২. হাইগেনসের নীতি</b>
+তরঙ্গমুখের প্রতিটি বিন্দু নতুন গৌণ উৎস।
+
+<b>৩. ব্যতিচার</b>
+সুসংগত উৎস দরকার।
+গঠনমূলক: পথ পার্থক্য = nλ। ধ্বংসাত্মক: (2n+1)λ/2
+ইয়ংয়ের দ্বি-চিড়: ডোরার প্রস্থ β = λD/a
+
+<b>৪. অপবর্তন</b>
+একক চিড়ের অবম: a sinθ = nλ
+গ্রেটিংয়ের চরম: d sinθ = nλ
+
+<b>৫. সমবর্তন</b>
+শুধু অনুপ্রস্থ তরঙ্গে হয়, তাই আলো অনুপ্রস্থ।
+ব্রুস্টার: tan ip = μ
+ম্যালাস: I = I₀ cos²θ
+
+<b>৬. নিজে করুন</b>
+λ = 600 nm, D = 1 m, a = 1 mm হলে β কত?
+উত্তর: 0.6 mm
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ২য় পত্র, আধুনিক পদার্থবিজ্ঞানের সূচনা</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. আপেক্ষিকতা</b>
+স্বীকার্য: সব জড় কাঠামোতে পদার্থবিজ্ঞানের সূত্র এক; শূন্যস্থানে আলোর বেগ c ধ্রুব।
+γ = 1/√(1 − v²/c²)
+কাল দীর্ঘায়ন: t = γt₀
+দৈর্ঘ্য সংকোচন: L = L₀/γ
+আপেক্ষিক ভর: m = γm₀
+E = mc²
+
+<b>২. ফটোতড়িৎ ক্রিয়া</b>
+ফোটনের শক্তি E = hf, h = 6.63×10⁻³⁴ J s
+K(max) = hf − φ = eV₀
+সূচন কম্পাঙ্ক f₀ = φ/h
+তীব্রতা বাড়লে ইলেকট্রনের সংখ্যা বাড়ে, সর্বোচ্চ গতিশক্তি নয়।
+
+<b>৩. ডি ব্রয়লি ও অনিশ্চয়তা</b>
+λ = h/p
+Δx Δp ≥ h/4π
+
+<b>৪. এক্স-রে ও কম্পটন</b>
+সর্বনিম্ন তরঙ্গদৈর্ঘ্য λ = hc/eV
+কম্পটন: Δλ = (h/m₀c)(1 − cosθ)
+
+<b>৫. নিজে করুন</b>
+v = 0.6c হলে γ কত?
+উত্তর: 1.25
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ২য় পত্র, পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. পরমাণুর মডেল</b>
+রাদারফোর্ড: কেন্দ্রে ধনাত্মক নিউক্লিয়াস, চারপাশে ইলেকট্রন।
+বোর: নির্দিষ্ট কক্ষে বিকিরণ হয় না, mvr = nh/2π
+হাইড্রোজেন: En = −13.6/n² eV, rn = 0.53 n² Å
+
+<b>২. নিউক্লিয়াস</b>
+Z = প্রোটন, A = প্রোটন + নিউট্রন
+আইসোটোপ: Z এক। আইসোবার: A এক। আইসোটোন: নিউট্রন এক।
+ব্যাসার্ধ R = R₀A^(1/3)
+ভর ত্রুটির সমতুল্য শক্তিই বন্ধন শক্তি। 1 u = 931.5 MeV
+
+<b>৩. তেজস্ক্রিয়তা</b>
+α: A কমে 4, Z কমে 2। β⁻: Z বাড়ে 1। γ: A ও Z বদলায় না।
+ভেদন ক্ষমতা: γ > β > α
+আয়নন ক্ষমতা: α > β > γ
+N = N₀e^(−λt), অর্ধায়ু 0.693/λ, গড় আয়ু 1/λ
+
+<b>৪. ফিশন ও ফিউশন</b>
+ফিশন: ভারী নিউক্লিয়াস ভাঙে। ফিউশন: হালকা নিউক্লিয়াস জোড়ে।
+সূর্যের শক্তি আসে ফিউশন থেকে।
+
+<b>৫. নিজে করুন</b>
+অর্ধায়ু 5 দিন হলে 15 দিন পর কত অংশ থাকে?
+উত্তর: 1/8
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ২য় পত্র, সেমিকন্ডাক্টর ও ইলেকট্রনিক্স</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. ব্যান্ড তত্ত্ব</b>
+পরিবাহীতে যোজন ও পরিবহন ব্যান্ড উপরিপাতিত। অর্ধপরিবাহীতে ফাঁক ছোট (প্রায় 1 eV), অন্তরকে বড়।
+তাপমাত্রা বাড়লে অর্ধপরিবাহীর রোধ কমে।
+
+<b>২. ডোপিং</b>
+n-টাইপ: পাঁচ যোজনী মৌল (P, As), ধারক ইলেকট্রন।
+p-টাইপ: তিন যোজনী মৌল (B, Al), ধারক হোল।
+
+<b>৩. p-n ডায়োড</b>
+সম্মুখ বায়াসে প্রবাহ চলে, বিমুখীতে প্রায় চলে না।
+রেকটিফায়ার: AC কে DC করে।
+
+<b>৪. ট্রানজিস্টর</b>
+pnp ও npn; নিঃসারক, ভূমি, সংগ্রাহক।
+IE = IB + IC
+α = IC/IE, β = IC/IB, β = α/(1 − α)
+বিবর্ধক ও সুইচ হিসেবে ব্যবহৃত।
+
+<b>৫. লজিক গেট</b>
+OR: A+B। AND: AB। NOT: A′। NAND ও NOR সর্বজনীন।
+
+<b>৬. নিজে করুন</b>
+α = 0.98 হলে β কত?
+উত্তর: 49
+</div>
+</details>
+<details>
+<summary><b>পূর্ণ নোট: পদার্থবিজ্ঞান ২য় পত্র, জ্যোতির্বিজ্ঞান</b></summary>
+<div style="white-space:pre-line;overflow-wrap:anywhere">
+<b>১. মহাবিশ্ব</b>
+বিগ ব্যাং তত্ত্ব: প্রায় 13.8 বিলিয়ন বছর আগে অতি ঘন ও উত্তপ্ত অবস্থা থেকে প্রসারণ শুরু।
+হাবলের সূত্র: v = H₀d
+1 আলোকবর্ষ = 9.46×10¹⁵ m
+
+<b>২. তারার জীবন</b>
+নীহারিকা থেকে প্রোটোস্টার, তারপর মূল পর্যায়ের তারা।
+সূর্যের মতো তারা: লাল দানব, তারপর শ্বেত বামন।
+ভারী তারা: সুপারনোভা, তারপর নিউট্রন তারা বা কৃষ্ণগহ্বর।
+চন্দ্রশেখর সীমা প্রায় 1.4 সৌর ভর।
+
+<b>৩. কৃষ্ণগহ্বর</b>
+শোয়ার্জশিল্ড ব্যাসার্ধ R = 2GM/c²
+ঘটনা দিগন্তের ভেতর থেকে আলোও বের হতে পারে না।
+
+<b>৪. ডার্ক ম্যাটার ও ডার্ক এনার্জি</b>
+ডার্ক ম্যাটার আলো ছাড়ে না, মহাকর্ষে ধরা পড়ে। ডার্ক এনার্জি প্রসারণ ত্বরান্বিত করে।
+
+<b>৫. নিজে করুন</b>
+সূর্যের সমান ভরের শোয়ার্জশিল্ড ব্যাসার্ধ কত?
+উত্তর: প্রায় 3 km
+</div>
+</details>
+<div id="notes"></div>
+</section>
+
+<section>
+<h2>HSC সিলেবাস (বিজ্ঞান)</h2>
+<p>বিষয়ে চাপ দিয়ে অধ্যায় দেখুন, পড়া শেষ হলে টিক দিন।</p>
+<p>বাংলা ও ইংরেজির পাঠ-তালিকা এখানে নেই। বোর্ডের বই বা কলেজের সিলেবাস থেকে টপিক তালিকায় যোগ করুন।</p>
+<div id="syl"></div>
+</section>
+
+<section>
+<h2>ভুলের খাতা</h2>
+<p>যে প্রশ্ন ভুল হয়েছে তা লিখে রাখুন। দুই-তিন দিন পর আবার চেষ্টা করুন।</p>
+<form class="row" data-k="mistakes"><input required aria-label="ভুল ও সঠিক ধারণা" placeholder="প্রশ্ন ও সঠিক উত্তর"><button class="main">যোগ করুন</button></form>
+<ul id="mistakes"></ul>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let data={topics:[],mistakes:[]};
+try{data=Object.assign(data,JSON.parse(localStorage.getItem('khata')||'{}'))}catch(e){}
+const states=[['দুর্বল','--red'],['মোটামুটি','--yellow'],['পারি','--green']];
+function draw(){
+  for(const k of ['topics','mistakes']){
+    $(k).replaceChildren(...data[k].map((x,i)=>{
+      const li=document.createElement('li'),s=document.createElement('span'),d=document.createElement('button');
+      s.textContent=x.t;li.append(s);
+      if(k==='topics'){
+        const b=document.createElement('button');
+        b.textContent=states[x.s][0];b.style.color=`var(${states[x.s][1]})`;
+        b.onclick=()=>{x.s=(x.s+1)%3;save()};li.append(b);
+      }
+      d.textContent='মুছুন';d.onclick=()=>{data[k].splice(i,1);save()};li.append(d);
+      return li;
+    }));
+  }
+}
+function save(){try{localStorage.setItem('khata',JSON.stringify(data))}catch(e){}draw()}
+document.querySelectorAll('form[data-k]').forEach(f=>f.onsubmit=e=>{
+  e.preventDefault();const i=f.querySelector('input');
+  if(i.value.trim())data[f.dataset.k].push({t:i.value.trim(),s:0});
+  i.value='';save();
+});
+let rest=false,left=3000,end=0,timer=null;
+const bn=n=>String(n).padStart(2,'0').replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+function show(){$('time').textContent=bn(Math.floor(left/60))+':'+bn(left%60);$('mode').textContent=rest?'বিরতি':'পড়ার সময়'}
+function stop(){clearInterval(timer);timer=null;$('go').textContent='শুরু করুন'}
+$('go').onclick=()=>{
+  if(timer){stop();return}
+  end=Date.now()+left*1000;$('go').textContent='থামান';
+  timer=setInterval(()=>{
+    left=Math.max(0,Math.round((end-Date.now())/1000));
+    if(!left){stop();rest=!rest;left=rest?600:3000}
+    show();
+  },500);
+};
+$('reset').onclick=()=>{stop();rest=false;left=3000;show()};
+const syl={
+'পদার্থবিজ্ঞান ১ম পত্র':'ভৌতজগৎ ও পরিমাপ|ভেক্টর|গতিবিদ্যা|নিউটনিয়ান বলবিদ্যা|কাজ, শক্তি ও ক্ষমতা|মহাকর্ষ ও অভিকর্ষ|পদার্থের গাঠনিক ধর্ম|পর্যাবৃত্ত গতি|তরঙ্গ|আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব',
+'পদার্থবিজ্ঞান ২য় পত্র':'তাপগতিবিদ্যা|স্থির তড়িৎ|চল তড়িৎ|তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব|তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ|জ্যামিতিক আলোকবিজ্ঞান|ভৌত আলোকবিজ্ঞান|আধুনিক পদার্থবিজ্ঞানের সূচনা|পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান|সেমিকন্ডাক্টর ও ইলেকট্রনিক্স|জ্যোতির্বিজ্ঞান',
+'রসায়ন ১ম পত্র':'ল্যাবরেটরির নিরাপদ ব্যবহার|গুণগত রসায়ন|মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন|রাসায়নিক পরিবর্তন|কর্মমুখী রসায়ন',
+'রসায়ন ২য় পত্র':'পরিবেশ রসায়ন|জৈব রসায়ন|পরিমাণগত রসায়ন|তড়িৎ রসায়ন|অর্থনৈতিক রসায়ন',
+'উচ্চতর গণিত ১ম পত্র':'ম্যাট্রিক্স ও নির্ণায়ক|ভেক্টর|সরলরেখা|বৃত্ত|বিন্যাস ও সমাবেশ|ত্রিকোণমিতিক অনুপাত|সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত|ফাংশন ও ফাংশনের লেখচিত্র|অন্তরীকরণ|যোগজীকরণ',
+'উচ্চতর গণিত ২য় পত্র':'বাস্তব সংখ্যা ও অসমতা|যোগাশ্রয়ী প্রোগ্রাম|জটিল সংখ্যা|বহুপদী ও বহুপদী সমীকরণ|দ্বিপদী বিস্তৃতি|কনিক|বিপরীত ত্রিকোণমিতিক ফাংশন ও সমীকরণ|স্থিতিবিদ্যা|সমতলে বস্তুকণার গতি|বিস্তার পরিমাপ ও সম্ভাবনা',
+'জীববিজ্ঞান ১ম পত্র':'কোষ ও এর গঠন|কোষ বিভাজন|কোষ রসায়ন|অণুজীব|শৈবাল ও ছত্রাক|ব্রায়োফাইটা ও টেরিডোফাইটা|নগ্নবীজী ও আবৃতবীজী উদ্ভিদ|টিস্যু ও টিস্যুতন্ত্র|উদ্ভিদ শারীরতত্ত্ব|উদ্ভিদ প্রজনন|জীবপ্রযুক্তি|জীবের পরিবেশ, বিস্তার ও সংরক্ষণ',
+'জীববিজ্ঞান ২য় পত্র':'প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস|প্রাণীর পরিচিতি|পরিপাক ও শোষণ|রক্ত ও সংবহন|শ্বসন ও শ্বাসক্রিয়া|বর্জ্য ও নিষ্কাশন|চলন ও অঙ্গচালনা|সমন্বয় ও নিয়ন্ত্রণ|মানব জীবনের ধারাবাহিকতা|মানবদেহের প্রতিরক্ষা|জিনতত্ত্ব ও বিবর্তন|প্রাণীর আচরণ',
+'তথ্য ও যোগাযোগ প্রযুক্তি':'বিশ্ব ও বাংলাদেশ প্রেক্ষিত|কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং|সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস|ওয়েব ডিজাইন ও HTML|প্রোগ্রামিং ভাষা|ডেটাবেজ ম্যানেজমেন্ট সিস্টেম'};
+data.done=data.done||{};
+for(const [name,list] of Object.entries(syl)){
+  const box=document.createElement('details'),head=document.createElement('summary'),ch=list.split('|');
+  const count=()=>head.textContent=`${name} (${bn(ch.filter(c=>data.done[name+c]).length)}/${bn(ch.length)})`;
+  box.append(head);count();
+  for(const c of ch){
+    const l=document.createElement('label'),t=document.createElement('input');
+    l.style.display='block';t.type='checkbox';t.checked=!!data.done[name+c];
+    t.onchange=()=>{data.done[name+c]=t.checked;count();save()};
+    l.append(t,' '+c);box.append(l);
+  }
+  $('syl').append(box);
+}
+const days=['শনিবার','রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার'];
+if(!data.classes)data.classes=['পদার্থবিজ্ঞান|উচ্চতর গণিত','রসায়ন|ইংরেজি','জীববিজ্ঞান|বাংলা','পদার্থবিজ্ঞান|ICT','রসায়ন|উচ্চতর গণিত','জীববিজ্ঞান|ইংরেজি'].flatMap((p,d)=>p.split('|').map((s,i)=>({d,s,t:i?'21:00':'19:00',l:''})));
+days.forEach((d,i)=>$('cd').add(new Option(d,i)));
+function drawC(){
+  data.classes.sort((a,b)=>a.d-b.d||a.t.localeCompare(b.t));
+  $('classes').replaceChildren(...data.classes.map((c,i)=>{
+    const li=document.createElement('li'),s=document.createElement('span'),x=document.createElement('button');
+    const [h,m]=c.t.split(':');
+    s.textContent=`${days[c.d]}, ${bn(h%12||12)}:${bn(m)} ${h<12?'AM':'PM'}${c.e?' থেকে '+clock(c.e):''}, ${c.k||'অনলাইন ক্লাস'}: ${c.s}`;li.append(s);
+    if(/^https?:/i.test(c.l)){const a=document.createElement('a');a.href=c.l;a.target='_blank';a.rel='noopener';a.textContent='ক্লাসে যান';a.style.color='var(--blue)';li.append(a)}
+    x.textContent='মুছুন';x.onclick=()=>{data.classes.splice(i,1);save();drawC()};li.append(x);
+    return li;
+  }));
+}
+$('cf').onsubmit=e=>{
+  e.preventDefault();
+  data.classes.push({k:$('ck').value,e:$('ce').value,d:+$('cd').value,t:$('ct').value,s:$('cs').value.trim(),l:$('cl').value.trim()});
+  $('cs').value=$('cl').value='';save();drawC();
+};
+drawC();
+function clock(t){const [h,m]=t.split(':');return `${bn(h%12||12)}:${bn(m)} ${h<12?'AM':'PM'}`}
+const mins=x=>{const f=t=>+t.slice(0,2)*60+ +t.slice(3);return (f(x.e)-f(x.s)+1440)%1440};
+const dur=n=>`${bn(Math.floor(n/60))} ঘণ্টা ${bn(n%60)} মিনিট`;
+data.log=data.log||[];
+$('ld').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+function drawL(){
+  const rows=data.log.filter(x=>x.date===$('ld').value).sort((a,b)=>a.s.localeCompare(b.s)),total={};
+  $('log').replaceChildren(...rows.map(x=>{
+    total[x.k]=(total[x.k]||0)+mins(x);
+    const li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');
+    s.textContent=`${clock(x.s)} থেকে ${clock(x.e)}, ${x.k}: ${x.a} (${dur(mins(x))})`;
+    b.textContent='মুছুন';b.onclick=()=>{data.log.splice(data.log.indexOf(x),1);save();drawL()};
+    li.append(s,b);return li;
+  }));
+  $('sum').textContent=rows.length?Object.entries(total).map(([k,n])=>`${k}: ${dur(n)}`).join(' | '):'এই দিনে এখনো কিছু যোগ করা হয়নি।';
+}
+$('ld').onchange=drawL;
+$('lf').onsubmit=e=>{
+  e.preventDefault();
+  data.log.push({date:$('ld').value,k:$('lk').value,a:$('la').value.trim(),s:$('ls').value,e:$('le').value});
+  $('la').value=$('ls').value=$('le').value='';save();drawL();
+};
+const notes={
+'পদার্থবিজ্ঞান':['v = u + at, s = ut + ½at², v² = u² + 2as','প্রাস: T = 2u sinθ/g, H = u²sin²θ/2g, R = u²sin2θ/g','F = ma, p = mv, W = Fs cosθ, K = ½mv²','g = GM/R², মুক্তিবেগ = √(2gR), পৃথিবীতে প্রায় 11.2 km/s','সরল দোলক: T = 2π√(L/g); তরঙ্গ: v = fλ','PV = nRT, c(rms) = √(3RT/M)','তাপগতিবিদ্যা: ΔQ = ΔU + ΔW, কার্নো দক্ষতা = 1 − T₂/T₁','ফটোতড়িৎ: K(max) = hf − φ; অর্ধায়ু = 0.693/λ'],
+'রসায়ন':['মোল সংখ্যা = ভর/আণবিক ভর; মোলারিটি = মোল/লিটার','pH = −log[H⁺]; 25°C তাপমাত্রায় pH + pOH = 14','বাফার: pH = pKa + log([লবণ]/[অম্ল])','Kp = Kc(RT)^Δn','ফ্যারাডে: W = MIt/nF, F = 96500 C','পর্যায়ে বাম থেকে ডানে তড়িৎ ঋণাত্মকতা সাধারণত বাড়ে; সর্বোচ্চ F','টলেন বিকারকে অ্যালডিহাইড রূপার দর্পণ দেয়, সাধারণ কিটোন দেয় না'],
+'উচ্চতর গণিত':['d(xⁿ)/dx = nxⁿ⁻¹, d(sin x)/dx = cos x, d(ln x)/dx = 1/x','∫xⁿ dx = xⁿ⁺¹/(n+1) + C, n ≠ −1','দ্বিঘাত: α+β = −b/a, αβ = c/a','1 + ω + ω² = 0, ω³ = 1','বৃত্ত x²+y²+2gx+2fy+c=0: কেন্দ্র (−g, −f), ব্যাসার্ধ √(g²+f²−c)','বিন্দু থেকে রেখার দূরত্ব: |ax₁+by₁+c|/√(a²+b²)','কনিক: e=1 পরাবৃত্ত, 0<e<1 উপবৃত্ত, e>1 অধিবৃত্ত','লব্ধি: R² = P² + Q² + 2PQ cosα'],
+'জীববিজ্ঞান':['মাইটোকন্ড্রিয়া শক্তিঘর, রাইবোসোম প্রোটিন তৈরি করে','মাইটোসিসে ২টি, মিয়োসিসে ৪টি হ্যাপ্লয়েড অপত্য কোষ','DNA: A–T দুটি, G–C তিনটি হাইড্রোজেন বন্ধন','ম্যালেরিয়ার জীবাণু Plasmodium, বাহক স্ত্রী Anopheles মশা','হৃৎপিণ্ডের পেসমেকার SA নোড','মেন্ডেলের ফিনোটাইপ অনুপাত: ৩:১ এবং ৯:৩:৩:১'],
+'ICT':['NAND ও NOR সর্বজনীন গেট','ডি মরগান: (A+B)′ = A′B′, (AB)′ = A′+B′','2-এর পরিপূরক = 1-এর পরিপূরক + 1','HTML: লিংক <a href>, ছবি <img src>','ডেটাবেজে প্রাইমারি কী প্রতিটি রেকর্ডকে আলাদাভাবে চেনায়']};
+data.notes=data.notes||{};
+for(const [name,list] of Object.entries(notes)){
+  const box=document.createElement('details'),head=document.createElement('summary'),ul=document.createElement('ul'),own=document.createElement('textarea');
+  head.textContent=name;
+  for(const n of list){const li=document.createElement('li');li.textContent=n;ul.append(li)}
+  own.value=data.notes[name]||'';own.rows=4;own.placeholder='নিজের নোট';own.setAttribute('aria-label',name+' নিজের নোট');
+  own.style.cssText='width:100%;font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--line)';
+  own.oninput=()=>{data.notes[name]=own.value;try{localStorage.setItem('khata',JSON.stringify(data))}catch(e){}};
+  box.append(head,ul,own);$('notes').append(box);
+}
+drawL();drawC();
+show();draw();
+</script>
+</body>
+</html>
